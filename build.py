@@ -1,6 +1,7 @@
-"""Generate the GitHub Pages site with Python's standard library."""
+"""Generate the static GitHub Pages site and its article archive."""
 
 import json
+import os
 import re
 from collections import Counter
 from datetime import date
@@ -8,12 +9,16 @@ from html import escape
 from pathlib import Path
 from urllib.parse import quote
 
+from article_files import legacy_paths, markdown_path
+from article_markdown import render_article
+
 
 ROOT = Path(__file__).resolve().parent
 DOCS = ROOT / "docs"
 SITE = json.loads((ROOT / "site.json").read_text(encoding="utf-8"))
 POSTS = sorted(
-    json.loads((ROOT / "content.json").read_text(encoding="utf-8")),
+    json.loads((ROOT / "content.json").read_text(encoding="utf-8"))
+    + json.loads((ROOT / "articles" / "index.json").read_text(encoding="utf-8")),
     key=lambda post: date.fromisoformat(post["date"]),
     reverse=True,
 )
@@ -181,7 +186,11 @@ def about():
 
 
 def article(post, index):
-    parts = "".join(f"<p>{escape(p)}</p>" for p in post["paragraphs"])
+    if post.get("file"):
+        source = (ROOT / markdown_path(post["file"])).read_text(encoding="utf-8-sig")
+        parts = render_article(source)
+    else:
+        parts = "".join(f"<p>{escape(p)}</p>" for p in post["paragraphs"])
     sample = '<span aria-hidden="true">/</span><span>示例文章</span>' if post.get("sample") else ""
     image_html = ('<img class="article-image" src="../assets/ridges.webp" alt="晨雾中远近层叠的山脊">'
                   if post["slug"] == "distant-ridges" else "")
@@ -195,6 +204,21 @@ def article(post, index):
       <nav class="article-nav" aria-label="文章导航"><a href="../archive.html">返回文章列表</a>{next_link}</nav>
     </article>"""
     layout(f'posts/{post["slug"]}.html', post["title"], None, body, description=post["summary"])
+    if post.get("permalink"):
+        for path in legacy_paths(post["permalink"]):
+            write_redirect(ROOT / path, DOCS / post_url(post), post["title"])
+
+
+def write_redirect(path, destination, title):
+    target = os.path.relpath(destination, path.parent)
+    title = escape(title)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(f"""<!doctype html>
+{GENERATED}
+<html lang="zh-CN"><head><meta charset="utf-8"><title>{title}</title>
+<meta http-equiv="refresh" content="0; url={target}"><link rel="canonical" href="{target}">
+</head><body><a href="{target}">{title}</a></body></html>
+""", encoding="utf-8")
 
 
 if __name__ == "__main__":

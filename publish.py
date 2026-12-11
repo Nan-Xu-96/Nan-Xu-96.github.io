@@ -9,10 +9,13 @@ import subprocess
 import sys
 import tempfile
 
+from article_files import article_paths, markdown_path
+
 
 ROOT = Path(__file__).resolve().parent
 SOURCES = (
-    "README.md", "build.py", "publish.py", "content.json", "site.json", ".nojekyll",
+    "README.md", "build.py", "publish.py", "article_files.py", "article_markdown.py",
+    "requirements.txt", "content.json", "site.json", "articles/index.json", ".nojekyll",
     "docs/.nojekyll", "docs/assets/mark.svg", "docs/assets/ridges.webp",
     "docs/assets/style.css", "docs/assets/guestbook.js", "docs/assets/archive.js",
 )
@@ -87,23 +90,18 @@ def ensure_issue(repo_path, owner, configured):
 
 
 def post_paths(content):
-    paths = set()
-    for post in content:
-        slug = post["slug"]
-        if not re.fullmatch(r"[\w-]+", slug) or slug in {".", ".."}:
-            raise RuntimeError(f"文章 slug 必须是单个文件名，当前值为 {slug!r}")
-        paths.add(f"docs/posts/{slug}.html")
-    return paths
+    return {path.as_posix() for post in content for path in article_paths(post)}
 
 
 def prepare(work):
     work.mkdir()
-    for rel in SOURCES:
+    articles = json.loads((ROOT / "articles/index.json").read_text(encoding="utf-8"))
+    for rel in [*SOURCES, *(markdown_path(post["file"]) for post in articles)]:
         dest = work / rel
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / rel, dest)
     post_paths(json.loads((work / "content.json").read_text(encoding="utf-8")))
-    run([sys.executable, "build.py"], cwd=work)
+    run([sys.executable, "-B", "build.py"], cwd=work)
     if not (work / "index.html").is_file():
         raise RuntimeError("缺少根目录首页，请检查 build.py。")
     return {p.relative_to(work).as_posix() for p in work.rglob("*") if p.is_file()}
@@ -127,6 +125,8 @@ def check_files(clone, work, files, history, state, branch):
         obsolete = set()
     else:
         old = json.loads(git(clone, "show", f"{history}:content.json"))
+        if git(clone, "ls-tree", "--name-only", history, "--", "articles/index.json"):
+            old += json.loads(git(clone, "show", f"{history}:articles/index.json"))
         obsolete = (post_paths(old) - files) & tracked
         baseline = None
         if state.exists():
@@ -221,7 +221,7 @@ def publish():
 
         def rebuild():
             config.write_text(json.dumps(site, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-            run([sys.executable, "build.py"], cwd=work)
+            run([sys.executable, "-B", "build.py"], cwd=work)
 
         rebuild()
         # Only the default, GitHub-generated README is safe to replace on a first publish.

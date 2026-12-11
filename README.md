@@ -6,9 +6,10 @@
 
 主页发布在 `Nan-Xu-96/Nan-Xu-96.github.io` 仓库。默认从分支根目录发布，已有站点也可以继续使用 `/docs`。[仓库](https://github.com/Nan-Xu-96/Nan-Xu-96.github.io)
 
-电脑上准备好 Python 3、Git 和 [GitHub CLI](https://cli.github.com/)，在本项目目录执行以下命令。已经用正确账号登录过 GitHub CLI 时，可直接执行第二行。
+电脑上准备好 Python 3.10 或更新版本、Git 和 [GitHub CLI](https://cli.github.com/)，在本项目的 Python 环境中安装文章排版依赖，然后发布。已经登录 GitHub CLI 时可跳过登录命令。
 
 ```sh
+python3 -m pip install -r requirements.txt
 gh auth login --hostname github.com
 python3 publish.py
 ```
@@ -18,6 +19,7 @@ python3 publish.py
 ### 通过 GitHub 网页发布
 
 1. 打开仓库，选择 **Add file → Upload files**。将项目根目录的 `index.html`、`.nojekyll` 和整个 `docs` 文件夹上传到默认分支，保留 `docs/index.html` 这一层。仓库中已有的空 `.nojekyll` 可以保留。
+   根目录下按旧文章网址生成的目录也随同上传，以便旧路径可以打开对应文章。
 2. 在 **Settings → Pages → Build and deployment** 检查发布来源。使用根目录时，选择 **Deploy from a branch**、默认分支和 **/(root)**。以前使用 **/docs** 的站点可以保留该设置，只需更新整个 `docs` 文件夹。部署成功后点击 **Visit site**。[GitHub Pages 官方说明](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 
 ## 留言如何保存
@@ -30,6 +32,7 @@ python3 publish.py
 
 - 在 [site.json](site.json) 修改站名、简介和关于页文字。
 - 在 [content.json](content.json) 参照已有格式添加文章。每篇使用唯一的英文短名作为 `slug`，正文每段是 `paragraphs` 数组中的一个字符串。日期使用 `YYYY-MM-DD`。发表自己的文章时可去掉 `sample` 字段。
+- 从 Khalil-Nan 博客迁入的 Markdown 原文在 [articles](articles/)，展示标题、分类、日期和原网址记录在[文章索引](articles/index.json)。修改这些原文后重新生成即可。[迁移来源](https://github.com/Khalil-Nan/Khalil-Nan.github.io/tree/e644e0ddd6c71dbd05c97f6f43a57e6b4998bb17/_posts)
 - 运行 `python3 build.py` 更新根目录的 `index.html` 和 `docs/`。首页自动展示日期最近的文章，文章列表自动更新年份、分类和搜索。同一天的文章按文件中的顺序排列。
 
 ## 配图

@@ -1,0 +1,200 @@
+[
+  {
+    "file": "2026-07-24-今天的日志.md",
+    "slug": "2026-07-24-journal",
+    "title": "未命名",
+    "category": "日志",
+    "date": "2026-07-24",
+    "summary": "codex帮我写了一个模板",
+    "permalink": "/posts/2026/07/未命名/"
+  },
+  {
+    "file": "2026-03-02-电路课程学习笔记.md",
+    "slug": "circuit-theory",
+    "title": "电路课程学习笔记",
+    "category": "课程笔记",
+    "date": "2026-03-02",
+    "summary": "学习思路还是跟着课程走，不懂的再去看教科书去理解这样会比较高效",
+    "permalink": "/posts/2026/03/电路课程学习笔记/"
+  },
+  {
+    "file": "2026-03-02-信号与系统课程笔记.md",
+    "slug": "signals-and-systems",
+    "title": "信号与系统课程笔记",
+    "category": "课程笔记",
+    "date": "2026-03-02",
+    "summary": "证明两个LTI完全相同，只需证明输入δ（t）,冲击响应一样，则LTI相同",
+    "permalink": "/信号与系统课程笔记/"
+  },
+  {
+    "file": "2026-03-02-20260302-20260308周记.md",
+    "slug": "2026-03-02-weekly",
+    "title": "20260302-20260308周记",
+    "category": "周记",
+    "date": "2026-03-02",
+    "summary": "上面加起来需要14个小时，是不符合实际的。而且需要留出时间进行ppt制作还有研究计划书的思考等杂七杂八的事",
+    "permalink": "/posts/2026/03/20260302-20260308周记/"
+  },
+  {
+    "file": "2026-03-01-西方哲学十五讲读书笔记.md",
+    "slug": "western-philosophy",
+    "title": "西方哲学十五讲读书笔记",
+    "category": "课程笔记",
+    "date": "2026-03-02",
+    "summary": "很有意思的一点是，希腊哲学没有合适的抽象概念所以是直接面对现实事物的",
+    "permalink": "/posts/2026/03/西方哲学十五讲读书笔记/"
+  },
+  {
+    "file": "2026-02-23-20260223-20260301周记.md",
+    "slug": "2026-02-23-weekly",
+    "title": "20260223-20260301周记",
+    "category": "周记",
+    "date": "2026-02-23",
+    "summary": "今天凌晨差不多4点开车抵达乌鲁木齐，从初5的早上7点多开始开车，到今天凌晨4点，我觉得开车回来，是一个经历吧",
+    "permalink": "/posts/2026/02/20260223-20260301周记/"
+  },
+  {
+    "file": "2026-02-17-神经时序数据分析第十章.md",
+    "slug": "neural-time-series-10",
+    "title": "神经时序数据分析第十章",
+    "category": "神经时序数据分析",
+    "date": "2026-02-17",
+    "summary": "把一个640个时间点的EEG数据看成一个640维度的向量空间的一个点或者从原点出发的一个向量，然后就可以向某些方向投影，利用上点积的概念。",
+    "permalink": "/posts/2026/02/神经时序数据分析第十章/"
+  },
+  {
+    "file": "2026-02-17-尝试理解世界过程中的感悟.md",
+    "slug": "thinking-about-the-world",
+    "title": "尝试理解世界过程中的感悟",
+    "category": "感悟",
+    "date": "2026-02-16",
+    "summary": "早上一起来，看下日历，意识到今天是除夕，可预料到的是一大波祝福正在路上",
+    "permalink": "/posts/2026/02/尝试理解世界过程中的感悟/"
+  },
+  {
+    "file": "2026-02-16-20260216-20260222周记.md",
+    "slug": "2026-02-16-weekly",
+    "title": "20260216-20260222周记",
+    "category": "周记",
+    "date": "2026-02-16",
+    "summary": "昨天最后也没有看春节联欢晚会，也就那样吧，还把时间分了一点在电路课程的学习上，可能没够两小时，但也算是不辱使命",
+    "permalink": "/posts/2026/02/20260216-20260222周记/"
+  },
+  {
+    "file": "2026-02-12-神经时序数据分析第三章.md",
+    "slug": "neural-time-series-3",
+    "title": "神经时序数据分析第三章",
+    "category": "神经时序数据分析",
+    "date": "2026-02-12",
+    "summary": "但是我看了小鼠睡眠的时候的波形我觉得是有oscillation的，但真的是sin的形式吗？这个我不觉得那么肯定。",
+    "permalink": "/posts/2026/02/神经时序数据分析第三章/"
+  },
+  {
+    "file": "2026-02-012-The world this week.md",
+    "slug": "world-this-week",
+    "title": "The world this week",
+    "category": "The Economist",
+    "date": "2026-02-12",
+    "summary": "A militia is an organization that operates like an army but whose members are not professional soldiers. 民兵组织;国民自卫队",
+    "permalink": "/posts/2026/02/The world this week/"
+  },
+  {
+    "file": "2026-02-10-神经时序数据分析.md",
+    "slug": "neural-time-series-2",
+    "title": "神经时序数据分析第二章",
+    "category": "神经时序数据分析",
+    "date": "2026-02-10",
+    "summary": "EEG信号是多维的;时间，空间，频率，power，phase",
+    "permalink": "/posts/2026/02/神经时序数据分析第二章/"
+  },
+  {
+    "file": "2026-02-10-我的梦想.md",
+    "slug": "my-dream",
+    "title": "我的梦想",
+    "category": "梦想",
+    "date": "2026-02-10",
+    "summary": "今天还是昨天想到，要是我大学的时候怎么样怎么样就好了，猛然想到现在就是10年后的十年前，悟以往之不鉴，知来者之可追。",
+    "permalink": "/posts/2026/02/我的梦想/"
+  },
+  {
+    "file": "2026-02-09-Hong Kong is getting its financial mojo back.md",
+    "slug": "hong-kong-finance",
+    "title": "Hong Kong is getting its financial mojo back",
+    "category": "The Economist",
+    "date": "2026-02-09",
+    "summary": "Extending this approach to which Hong Kong listings get the nod could distort capital allocation.",
+    "permalink": "/posts/2026/02/Hong Kong is getting its financial mojo back/"
+  },
+  {
+    "file": "2026-02-09-20260209-20260215周记.md",
+    "slug": "2026-02-09-weekly",
+    "title": "20260209-20260215周记",
+    "category": "周记",
+    "date": "2026-02-09",
+    "summary": "我在想要不要把那个分析时序数据的那个书好好看下，好好的编程联系下，另外就是工具的运用。",
+    "permalink": "/posts/2026/02/20260209-20260215周记/"
+  },
+  {
+    "file": "2026-02-11-深度学习笔记第三章（李沐加李宏毅的课程）.md",
+    "slug": "deep-learning-chapter-3",
+    "title": "深度学习笔记第三章（李沐加李宏毅的课程）",
+    "category": "深度学习",
+    "date": "2026-02-08",
+    "summary": "不知有局部最小点，还有鞍点，两者都称为临界点",
+    "permalink": "/posts/2026/02/深度学习笔记第三章（李沐加李宏毅的课程）"
+  },
+  {
+    "file": "2026-02-08-灵感.md",
+    "slug": "ideas",
+    "title": "灵感",
+    "category": "灵感",
+    "date": "2026-02-08",
+    "summary": "或者说摸到颜色，这个感觉可以好好思考下。",
+    "permalink": "/posts/2026/02/灵感"
+  },
+  {
+    "file": "2026-02-08-深度学习（李沐加李宏毅的课程）.md",
+    "slug": "deep-learning-notes",
+    "title": "深度学习笔记（李沐加李宏毅的课程）",
+    "category": "深度学习",
+    "date": "2026-02-08",
+    "summary": "主要是讲线性回归和softmax回归 回归与预测问题的辨析",
+    "permalink": "/posts/2026/02/深度学习笔记（李沐加李宏毅的课程）"
+  },
+  {
+    "file": "2026-02-07-The age of a treacherous, falling dollar.md",
+    "slug": "falling-dollar",
+    "title": "The age of a treacherous, falling dollar",
+    "category": "The Economist",
+    "date": "2026-02-07",
+    "summary": "tail risks 指的是极端风险，概率分布两端的小概率事件，但是潜在影响巨大",
+    "permalink": "/posts/2026/02/The age of a treacherous, falling dollar/"
+  },
+  {
+    "file": "2026-02-03-How-to-get-power-naps-right.md",
+    "slug": "power-naps",
+    "title": "How to get power naps right",
+    "category": "The Economist",
+    "date": "2026-02-03",
+    "summary": "It’s all in the timing 这里in的用法比较巧妙",
+    "permalink": "/posts/2026/02/How to get power naps right/"
+  },
+  {
+    "file": "2026-02-03-20260203-20260208周记.md",
+    "slug": "2026-02-03-weekly",
+    "title": "20260203-20260208周记",
+    "category": "周记",
+    "date": "2026-02-03",
+    "summary": "天无绝人之路，我的笔记本苟活下来，GPU风扇又work了，大大的感激",
+    "permalink": "/posts/2026/02/20260203-20260208周记/"
+  },
+  {
+    "file": "2026-02-02-create-pages.md",
+    "slug": "building-a-personal-site",
+    "title": "个人网站的建立",
+    "category": "Glossary",
+    "date": "2026-02-02",
+    "summary": "发现链接虽然改了，但是还是看不到我上传的post，于是我把它自身的post复制了一份，确定下是不是文件头的问题",
+    "permalink": "/posts/2026/02/个人网站的建立/"
+  }
+]
