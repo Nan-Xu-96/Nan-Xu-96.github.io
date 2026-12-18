@@ -1,4 +1,4 @@
-# 山外手记
+# Nan Xu’s Blog
 
 为 GitHub 账号 `Nan-Xu-96` 准备的中文个人博客。双击 [index.html](index.html) 即可在本地阅读。首页、文章列表、留言板和关于页沿用了[参考站](https://sinyalee.com/blog/)的栏目结构，站名、配图和三篇示例文章为本次制作。
 
