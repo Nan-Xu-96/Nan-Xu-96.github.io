@@ -1,0 +1,111 @@
+name: Publish to Zhihu
+
+"on":
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: 已查看预览的文章 slug
+        type: string
+        required: true
+      preview_run_id:
+        description: 生成预览的 Actions Run ID（网址末尾的数字）
+        type: string
+        required: true
+      preview_hash:
+        description: preview.html 中的完整预览哈希
+        type: string
+        required: true
+      account:
+        description: 知乎账号 URLToken（与 App Key 相同，不是密钥）
+        type: string
+        required: true
+      confirm:
+        description: 已打开本次 preview.html 并确认将该文章公开发布至上述账号
+        type: boolean
+        default: false
+      comments:
+        description: 评论权限
+        type: choice
+        default: 任何人都可以评论
+        options:
+          - 任何人都可以评论
+          - 不允许评论
+          - 我关注的人能评论
+          - 仅显示我筛选后的评论
+          - 关注我的人能评论
+      statement:
+        description: 创作声明（若正文经 AI 代写、改写或润色，建议选择 AI 辅助创作）
+        type: choice
+        default: 没有声明
+        options:
+          - 没有声明
+          - 包含剧透
+          - 包含医疗建议
+          - 虚构创作
+          - 包含理财内容
+          - 包含 AI 辅助创作，作者对内容负责
+      toc:
+        description: 创建文章目录
+        type: boolean
+        default: false
+      topics:
+        description: 可选，最多三个话题链接，空格分隔，如 https://www.zhihu.com/topic/19555547/hot
+        type: string
+      retry_rejected:
+        description: 仅在上次知乎明确拒绝发布、已修复原因后重试（未知结果仍禁止重试）
+        type: boolean
+        default: false
+
+# Reservations and successful IDs live on a separate branch, surviving runner deletion.
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: zhihu-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main' && inputs.confirm
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - name: Verify preview source and immutable artifact
+        id: preview
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ZHIHU_PREVIEW_RUN_ID: ${{ inputs.preview_run_id }}
+        run: python scripts/zhihu_sync.py verify-run >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: ${{ steps.preview.outputs.artifact_id }}
+          path: .zhihu-sync/confirmed
+          merge-multiple: true
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.preview_run_id }}
+      - name: Publish confirmed snapshot once
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ZHIHU_OPENAPI_APP_KEY: ${{ secrets.ZHIHU_OPENAPI_APP_KEY }}
+          ZHIHU_OPENAPI_APP_SECRET: ${{ secrets.ZHIHU_OPENAPI_APP_SECRET }}
+          ZHIHU_SLUG: ${{ inputs.slug }}
+          ZHIHU_PREVIEW_HASH: ${{ inputs.preview_hash }}
+          ZHIHU_SOURCE_COMMIT: ${{ steps.preview.outputs.source_sha }}
+          ZHIHU_ACCOUNT: ${{ inputs.account }}
+          ZHIHU_CONFIRM: ${{ inputs.confirm }}
+          ZHIHU_COMMENTS: ${{ inputs.comments }}
+          ZHIHU_STATEMENT: ${{ inputs.statement }}
+          ZHIHU_TOC: ${{ inputs.toc }}
+          ZHIHU_TOPICS: ${{ inputs.topics }}
+          ZHIHU_RETRY_REJECTED: ${{ inputs.retry_rejected }}
+        run: python scripts/zhihu_sync.py publish --queue .zhihu-sync/confirmed

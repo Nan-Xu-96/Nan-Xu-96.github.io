@@ -55,3 +55,25 @@ jobs:
       - name: Publish website
         id: deployment
         uses: actions/deploy-pages@v4
+
+  zhihu-previews:
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - name: Prepare selected articles (no publishing or credentials)
+        run: python scripts/zhihu_sync.py prepare --output .zhihu-sync/queue
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zhihu-previews
+          path: .zhihu-sync/queue/
+          include-hidden-files: true
+          retention-days: 30

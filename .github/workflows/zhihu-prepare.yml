@@ -1,0 +1,50 @@
+name: Prepare Zhihu preview
+
+"on":
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: 文章 slug（留空则准备所有已启用同步的文章）
+        type: string
+      upload_images:
+        description: 将正文图片上传知乎媒体云（需要单独的媒体授权）
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - name: Install official image uploader
+        if: inputs.upload_images
+        run: python -m pip install -r requirements-zhihu-media.txt
+      - name: Prepare text and original-image preview
+        if: ${{ !inputs.upload_images }}
+        env:
+          ZHIHU_SLUG: ${{ inputs.slug }}
+        run: python scripts/zhihu_sync.py prepare --output .zhihu-sync/queue
+      - name: Upload images and prepare final preview
+        if: inputs.upload_images
+        env:
+          ZHIHU_SLUG: ${{ inputs.slug }}
+          ZHIHU_ACCESS_SECRET: ${{ secrets.ZHIHU_ACCESS_SECRET }}
+        run: python scripts/zhihu_sync.py prepare --upload-images --output .zhihu-sync/queue
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zhihu-previews
+          path: .zhihu-sync/queue/
+          include-hidden-files: true
+          retention-days: 30
