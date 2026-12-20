@@ -1,9 +1,11 @@
 ---
-title: 'The age of a treacherous, falling dollar'
-date: 2026-02-07
-permalink: /posts/2026/02/The age of a treacherous, falling dollar/
+title: The age of a treacherous, falling dollar
+date: '2026-02-07'
 tags:
-    - The Economist
+- The Economist
+category: The Economist
+slug: falling-dollar
+summary: tail risks 指的是极端风险，概率分布两端的小概率事件，但是潜在影响巨大
 ---
 
 # The age of a treacherous, falling dollar

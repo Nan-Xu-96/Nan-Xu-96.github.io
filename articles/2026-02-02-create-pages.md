@@ -1,9 +1,11 @@
 ---
-title: '个人网站的建立'
-date: 2026-02-02
-permalink: /posts/2026/02/个人网站的建立/
+title: 个人网站的建立
+date: '2026-02-02'
 tags:
-    - Glossary
+- Glossary
+category: Glossary
+slug: building-a-personal-site
+summary: 发现链接虽然改了，但是还是看不到我上传的post，于是我把它自身的post复制了一份，确定下是不是文件头的问题
 ---
 
 # 个人网站的建立

@@ -1,9 +1,11 @@
 ---
-title: 'How to get power naps right'
-date: 2026-02-03
-permalink: /posts/2026/02/How to get power naps right/
+title: How to get power naps right
+date: '2026-02-03'
 tags:
-    - The Economist
+- The Economist
+category: The Economist
+slug: power-naps
+summary: It’s all in the timing 这里in的用法比较巧妙
 ---
 
 # How to get power naps right

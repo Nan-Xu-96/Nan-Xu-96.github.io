@@ -1,9 +1,12 @@
 ---
-title: 'Hong Kong is getting its financial mojo back'
-date: 2026-02-09
-permalink: /posts/2026/02/Hong Kong is getting its financial mojo back/
+title: Hong Kong is getting its financial mojo back
+date: '2026-02-09'
 tags:
-    - The Economist
+- The Economist
+category: The Economist
+slug: hong-kong-finance
+summary: Extending this approach to which Hong Kong listings get the nod could distort
+  capital allocation.
 ---
 
 ## 生词

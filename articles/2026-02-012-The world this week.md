@@ -1,11 +1,12 @@
 ---
-
-title: 'The world this week'
-date: 2026-02-012
-permalink: /posts/2026/02/The world this week/
+title: The world this week
+date: '2026-02-12'
 tags:
-    - The Economist
-
+- The Economist
+category: The Economist
+slug: world-this-week
+summary: A militia is an organization that operates like an army but whose members
+  are not professional soldiers. 民兵组织;国民自卫队
 ---
 
 # 
