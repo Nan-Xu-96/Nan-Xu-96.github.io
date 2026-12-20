@@ -108,6 +108,21 @@ class BlogTests(unittest.TestCase):
         self.assertTrue((site / ".nojekyll").is_file())
         self.assertTrue((site / "assets/style.css").is_file())
 
+    def test_recent_articles_include_latest_in_date_order(self):
+        for day in (18, 20, 19):
+            self.note(f"2026-12-{day}-note-{day}.md", f"# Note {day}\n\n正文。\n")
+        site = self.build()
+        page = (site / "index.html").read_text()
+        recent = page.split('<section aria-labelledby="recent">', 1)[1].split('</section>', 1)[0]
+        positions = [recent.index(f'posts/note-{day}.html') for day in (20, 19, 18)]
+        self.assertEqual(positions, sorted(positions))
+        # A newly pushed article must enter the list even though it is also the lead.
+        self.note("2026-12-21-new-note.md", "# New note\n\n新文章正文。\n")
+        self.build()
+        updated = (site / "index.html").read_text()
+        recent = updated.split('<section aria-labelledby="recent">', 1)[1].split('</section>', 1)[0]
+        self.assertLess(recent.index('posts/new-note.html'), recent.index('posts/note-20.html'))
+
 
 if __name__ == "__main__":
     unittest.main()

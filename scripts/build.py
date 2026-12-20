@@ -106,7 +106,8 @@ def home():
         <p><a href="about.html">关于本站</a>　<a href="guestbook.html">访客留言</a></p></div></div>"""
         layout("index.html", SITE["title"], "index.html", body)
         return
-    lead, *others = POSTS[:6]
+    lead = POSTS[0]
+    recent = POSTS[:6]
     cats = "".join(
         f'<li>{category_link(cat)}<span>{count} 篇</span></li>' for cat, count in CATEGORIES.items()
     )
@@ -123,7 +124,7 @@ def home():
     </section>
     <div class="home-columns">
       <section aria-labelledby="recent"><div class="section-heading"><h2 id="recent">近期文章</h2><a class="text-link" href="archive.html">查看全部</a></div>
-        {''.join(catalogue_row(p) for p in others) or '<p>其他文章将收录在这里。</p>'}
+        {''.join(catalogue_row(p) for p in recent)}
       </section>
       <aside class="category-panel" aria-labelledby="categories"><div class="section-heading"><h2 id="categories">分类索引</h2></div><ul>{cats}</ul>
       <a class="guest-link" href="guestbook.html">{icon("message")}去留言板坐坐</a></aside>
