@@ -190,6 +190,18 @@
   },
   "active": "556c1ca7987d8477",
   "lastOpenFiles": [
+    "tests/__pycache__/test_blog.cpython-314.pyc.130324992231856",
+    "guides/zhihu-sync.md",
+    "guides",
+    "scripts/__pycache__/zhihu_sync.cpython-314.pyc",
+    "tests/__pycache__/test_zhihu_sync.cpython-314.pyc",
+    "tests/test_zhihu_sync.py",
+    "scripts/__pycache__/zhihu_state.cpython-314.pyc",
+    "scripts/__pycache__/zhihu_format.cpython-314.pyc",
+    "scripts/__pycache__/article_markdown.cpython-314.pyc",
+    "scripts/__pycache__/article_files.cpython-314.pyc",
+    "scripts/__pycache__",
+    "tests/__pycache__/test_blog.cpython-314.pyc",
     "articles/2026-12-20-新的开始.md"
   ]
 }
