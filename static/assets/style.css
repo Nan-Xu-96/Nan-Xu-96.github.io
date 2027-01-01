@@ -89,6 +89,8 @@ h1, h2, h3, .brand { font-family: var(--serif); font-weight: 650; }
 .prose { font-family: var(--serif); font-size: 1.18rem; line-height: 2; overflow-wrap: anywhere; }
 .prose p + p { margin-top: 1.15rem; }
 .prose a { color: var(--green); text-decoration: underline; text-decoration-color: #91a18e; text-underline-offset: .2em; }
+.article-page .prose img { max-width: 100%; height: auto; }
+.article-page .prose a > img:only-child { cursor: zoom-in; }
 .prose h2 { font-size: 1.45rem; margin: 1.7rem 0 .4rem; }
 .article-page .prose h1 { font-size: 1.65rem; margin: 1.8rem 0 .5rem; }
 .article-page .prose :is(h3, h4, h5, h6) { margin: 1.4rem 0 .4rem; font-size: 1.12em; line-height: 1.6; }
